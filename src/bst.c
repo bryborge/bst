@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "inc/bst.h"
+#include "include/bst.h"
 
 struct node {
     int key;

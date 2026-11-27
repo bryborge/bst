@@ -1,15 +1,23 @@
 CC = gcc
 CFLAGS = -std=c17 -Wall -Wextra -g -I.
+LDLIBS := -lcmocka
 
 BIN_DIR = bin
 OBJ_DIR = obj
 SRC_DIR = src
 
 TARGET = $(BIN_DIR)/treestats
+TESTS := $(patsubst test/%.c,$(BIN_DIR)/%,$(wildcard test/test_*.c))
 
-.PHONY: all clean
+.PHONY: all clean test
 
 all: $(TARGET)
+
+test: $(TESTS)
+	@for t in $(TESTS); do ./$$t || exit 1; done
+
+$(BIN_DIR)/%: test/%.c $(OBJ_DIR)/bst.o | $(BIN_DIR)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 $(TARGET): $(OBJ_DIR)/treestats.o $(OBJ_DIR)/bst.o | $(BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $^
