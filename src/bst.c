@@ -2,9 +2,21 @@
 
 #include "inc/bst.h"
 
+struct node {
+    int key;
+    struct node *left, *right;
+};
+
 struct bst {
     struct node *root;
 };
+
+/** Helper Prototypes ------------------------------------------------------- */
+
+static struct node *insert_subtree(struct node *node, struct node *new_node);
+static size_t subtree_size(const struct node *node);
+
+/* Public Functions --------------------------------------------------------- */
 
 bst_t *bst_create() {
     bst_t *tree = malloc(sizeof *tree);
@@ -13,4 +25,51 @@ bst_t *bst_create() {
     tree->root = NULL;
 
     return tree;
+}
+
+int bst_insert(bst_t *tree, int key) {
+    if (tree == NULL) return -1;
+
+    struct node *new_node = malloc(sizeof *new_node);
+    if (new_node == NULL) return -1;
+
+    new_node->key = key;
+    new_node->left = NULL;
+    new_node->right = NULL;
+
+    tree->root = insert_subtree(tree->root, new_node);
+
+    return 0;
+}
+
+size_t bst_size(const bst_t *tree) {
+    if (tree == NULL) return 0;
+
+    return subtree_size(tree->root);
+}
+
+/* Helper Functions --------------------------------------------------------- */
+
+/**
+ * Place a new node onto an existing one recursively.
+ */
+static struct node *insert_subtree(struct node *node, struct node *new_node) {
+    if (node == NULL) return new_node;
+
+    if (new_node->key < node->key) {
+        node->left = insert_subtree(node->left, new_node);
+    } else {
+        node->right = insert_subtree(node->right, new_node);
+    }
+
+    return node;
+}
+
+/**
+ * Count the number of nodes in a subtree recursively.
+ */
+static size_t subtree_size(const struct node *node) {
+    if (node == NULL) return 0;
+
+    return 1 + subtree_size(node->left) + subtree_size(node->right);
 }

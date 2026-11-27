@@ -11,4 +11,24 @@ typedef struct bst bst_t;
  */
 bst_t *bst_create(void);
 
+/**
+ * Add a new node, with the value key, to the binary search tree.
+ *
+ * @param tree The tree to insert into.
+ * @param key The key to insert.
+ *
+ * @return 0 on success, otherwise -1.
+ */
+int bst_insert(bst_t *tree, int key);
+
+/**
+ * Counts the number of keys in a binary search tree (including duplicates). If
+ * the tree is NULL, it is counted as empty (0).
+ *
+ * @param tree The tree to count.
+ *
+ * @return The number of stored keys.
+ */
+size_t bst_size(const bst_t *tree);
+
 #endif
