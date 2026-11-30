@@ -10,18 +10,15 @@ SRC_DIR = src
 TARGET = $(BIN_DIR)/treestats
 TESTS := $(patsubst test/%.c,$(BIN_DIR)/%,$(wildcard test/test_*.c))
 
-.PHONY: all clean test memtest
+.PHONY: all clean test
 
 all: $(TARGET)
-
-memtest: clean
-	$(MAKE) CFLAGS="$(CFLAGS) $(SANFLAGS)" test
 
 test: $(TESTS)
 	@for t in $(TESTS); do ./$$t || exit 1; done
 
-$(BIN_DIR)/%: test/%.c $(OBJ_DIR)/bst.o | $(BIN_DIR)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
+$(BIN_DIR)/test_%: test/test_%.c $(SRC_DIR)/bst.c | $(BIN_DIR)
+	$(CC) $(CFLAGS) $(SANFLAGS) $^ -o $@ $(LDLIBS)
 
 $(TARGET): $(OBJ_DIR)/treestats.o $(OBJ_DIR)/bst.o | $(BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $^
