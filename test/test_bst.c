@@ -30,12 +30,18 @@ static void test_size_of_null_tree_is_zero(void **state) {
     assert_int_equal(bst_size(NULL), 0);
 }
 
+static void test_height_of_null_tree_is_zero(void **state) {
+	(void)state;
+
+	assert_int_equal(bst_height(NULL), 0);
+}
+
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_create_returns_empty_tree),
         cmocka_unit_test(test_insert_into_empty_tree_increases_size),
         cmocka_unit_test(test_size_of_null_tree_is_zero),
-
+		cmocka_unit_test(test_height_of_null_tree_is_zero),
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);

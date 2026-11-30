@@ -11,12 +11,13 @@ struct bst {
     struct node *root;
 };
 
-/** Helper Prototypes ------------------------------------------------------- */
+/* Helper Prototypes ------------------------------------------------------- */
 
 static struct node *insert_subtree(struct node *node, struct node *new_node);
 static size_t subtree_size(const struct node *node);
+static size_t subtree_height(const struct node *node);
 
-/* Public Functions --------------------------------------------------------- */
+/* Public Functions -------------------------------------------------------- */
 
 bst_t *bst_create() {
     bst_t *tree = malloc(sizeof *tree);
@@ -48,7 +49,13 @@ size_t bst_size(const bst_t *tree) {
     return subtree_size(tree->root);
 }
 
-/* Helper Functions --------------------------------------------------------- */
+size_t bst_height(const bst_t *tree) {
+	if (tree == NULL) return 0;
+
+	return subtree_height(tree->root);
+}
+
+/* Helper Functions -------------------------------------------------------- */
 
 /**
  * Place a new node onto an existing one recursively.
@@ -73,3 +80,16 @@ static size_t subtree_size(const struct node *node) {
 
     return 1 + subtree_size(node->left) + subtree_size(node->right);
 }
+
+/**
+ * Measure the height of the subtree recursively.
+ */
+static size_t subtree_height(const struct node *node) {
+	if (node == NULL) return 0;
+
+	size_t left = subtree_height(node->left);
+	size_t right = subtree_height(node->right);
+
+	return 1 + (left > right ? left : right);
+}
+

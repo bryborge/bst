@@ -11,12 +11,15 @@ int main(void) {
     }
 
     bst_insert(tree, 42);
+	bst_insert(tree, 24);
 
     if (bst_size(tree) == 0) {
         printf("empty tree\n");
     } else {
         printf("node count: %zu\n", bst_size(tree));
+        printf("tree height: %zu\n", bst_height(tree));
     }
+	
 
     return 0;
 }

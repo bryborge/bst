@@ -31,4 +31,14 @@ int bst_insert(bst_t *tree, int key);
  */
 size_t bst_size(const bst_t *tree);
 
+/**
+ * Finds the height of the tree by its largest branch. If the tree is NULL, it
+ * is assumed empty (0).
+ *
+ * @param tree The tree to measure.
+ *
+ * @return The height fo the tree. 
+ */
+size_t bst_height(const bst_t *tree);
+
 #endif
