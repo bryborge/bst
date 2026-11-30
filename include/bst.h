@@ -22,6 +22,13 @@ bst_t *bst_create(void);
 int bst_insert(bst_t *tree, int key);
 
 /**
+ * Destroy a binary search tree. If the tree is NULL, nothing happens.
+ *
+ * @param tree The tree to destroy.
+ */
+void bst_destroy(bst_t *tree);
+
+/**
  * Counts the number of keys in a binary search tree (including duplicates). If
  * the tree is NULL, it is counted as empty (0).
  *
@@ -42,3 +49,4 @@ size_t bst_size(const bst_t *tree);
 size_t bst_height(const bst_t *tree);
 
 #endif
+

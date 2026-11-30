@@ -1,4 +1,5 @@
 #include <stdarg.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include <setjmp.h>
 #include <cmocka.h>
@@ -14,6 +15,8 @@ static void test_create_returns_empty_tree(void **state) {
 
     assert_non_null(tree);
     assert_int_equal(bst_size(tree), 0);
+
+    bst_destroy(tree);
 }
 
 /* "Insert" Tests --------------------------------------------------------- */
@@ -32,18 +35,53 @@ static void test_insert_into_empty_tree_increases_size(void **state) {
     assert_non_null(tree);
     assert_int_equal(bst_insert(tree, 42), 0);
     assert_int_equal(bst_size(tree), 1);
+
+    bst_destroy(tree);
 }
 
 static void test_insert_duplicate_keys_increases_size(void **state) {
-	(void)state;
+    (void)state;
 
-	bst_t *tree = bst_create();
-	assert_non_null(tree);
+    bst_t *tree = bst_create();
+    assert_non_null(tree);
 
-	bst_insert(tree, 42);
-	bst_insert(tree, 42);
+    bst_insert(tree, 42);
+    bst_insert(tree, 42);
 
-	assert_int_equal(bst_size(tree), 2);
+    assert_int_equal(bst_size(tree), 2);
+
+    bst_destroy(tree);
+}
+
+/* "Destroy" Tests -------------------------------------------------------- */
+
+static void test_destroy_null_tree_does_not_crash(void **state) {
+    (void)state;
+
+    bst_destroy(NULL);
+
+    assert_true(true);
+}
+
+static void test_destroy_empty_tree_does_not_crash(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_destroy(tree);
+
+    assert_true(true);
+}
+
+static void test_destroy_populated_tree_does_not_crash(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 42);
+    bst_insert(tree, 1);
+    bst_insert(tree, 99);
+    bst_destroy(tree);
+
+    assert_true(true);
 }
 
 /* "Size" and "Height" Tests ---------------------------------------------- */
@@ -55,27 +93,31 @@ static void test_size_of_null_tree_is_zero(void **state) {
 }
 
 static void test_size_of_empty_tree_is_zero(void **state) {
-	(void)state;
+    (void)state;
 
-	bst_t *tree = bst_create();
-	assert_non_null(tree);
+    bst_t *tree = bst_create();
+    assert_non_null(tree);
 
-	assert_int_equal(bst_size(tree), 0);
+    assert_int_equal(bst_size(tree), 0);
+
+    bst_destroy(tree);
 }
 
 static void test_height_of_null_tree_is_zero(void **state) {
-	(void)state;
+    (void)state;
 
-	assert_int_equal(bst_height(NULL), 0);
+    assert_int_equal(bst_height(NULL), 0);
 }
 
 static void test_height_of_empty_tree_is_zero(void **state) {
-	(void)state;
+    (void)state;
 
-	bst_t *tree = bst_create();
+    bst_t *tree = bst_create();
 
-	assert_non_null(tree);
-	assert_int_equal(bst_height(tree), 0);
+    assert_non_null(tree);
+    assert_int_equal(bst_height(tree), 0);
+
+    bst_destroy(tree);
 }
 
 static void test_height_of_left_skewed_tree(void **state) {
@@ -91,6 +133,8 @@ static void test_height_of_left_skewed_tree(void **state) {
 
     assert_int_equal(bst_size(tree), 4);
     assert_int_equal(bst_height(tree), 4);
+
+    bst_destroy(tree);
 }
 
 static void test_height_of_right_skewed_tree(void **state) {
@@ -106,6 +150,8 @@ static void test_height_of_right_skewed_tree(void **state) {
 
     assert_int_equal(bst_size(tree), 4);
     assert_int_equal(bst_height(tree), 4);
+
+    bst_destroy(tree);
 }
 
 static void test_height_of_balanced_tree(void **state) {
@@ -132,6 +178,8 @@ static void test_height_of_balanced_tree(void **state) {
 
     assert_int_equal(bst_size(tree), 7);
     assert_int_equal(bst_height(tree), 3);
+
+    bst_destroy(tree);
 }
 
 /* Runner ----------------------------------------------------------------- */
@@ -142,6 +190,9 @@ int main(void) {
         cmocka_unit_test(test_insert_into_null_tree_returns_error),
         cmocka_unit_test(test_insert_into_empty_tree_increases_size),
         cmocka_unit_test(test_insert_duplicate_keys_increases_size),
+        cmocka_unit_test(test_destroy_null_tree_does_not_crash),
+        cmocka_unit_test(test_destroy_empty_tree_does_not_crash),
+        cmocka_unit_test(test_destroy_populated_tree_does_not_crash),
         cmocka_unit_test(test_size_of_null_tree_is_zero),
         cmocka_unit_test(test_size_of_empty_tree_is_zero),
         cmocka_unit_test(test_height_of_null_tree_is_zero),

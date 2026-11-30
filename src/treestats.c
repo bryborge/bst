@@ -11,7 +11,7 @@ int main(void) {
     }
 
     bst_insert(tree, 42);
-	bst_insert(tree, 24);
+    bst_insert(tree, 24);
 
     if (bst_size(tree) == 0) {
         printf("empty tree\n");
@@ -19,7 +19,6 @@ int main(void) {
         printf("node count: %zu\n", bst_size(tree));
         printf("tree height: %zu\n", bst_height(tree));
     }
-	
 
     return 0;
 }

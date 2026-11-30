@@ -11,13 +11,14 @@ struct bst {
     struct node *root;
 };
 
-/* Helper Prototypes ------------------------------------------------------- */
+/* Helper Prototypes ------------------------------------------------------ */
 
 static struct node *insert_subtree(struct node *node, struct node *new_node);
+static void free_subtree(struct node *node);
 static size_t subtree_size(const struct node *node);
 static size_t subtree_height(const struct node *node);
 
-/* Public Functions -------------------------------------------------------- */
+/* Public Functions ------------------------------------------------------- */
 
 bst_t *bst_create() {
     bst_t *tree = malloc(sizeof *tree);
@@ -43,6 +44,13 @@ int bst_insert(bst_t *tree, int key) {
     return 0;
 }
 
+void bst_destroy(bst_t *tree) {
+	if (tree == NULL) return;
+	if (tree->root != NULL) free_subtree(tree->root);
+
+	free(tree);
+}
+
 size_t bst_size(const bst_t *tree) {
     if (tree == NULL) return 0;
 
@@ -55,7 +63,7 @@ size_t bst_height(const bst_t *tree) {
 	return subtree_height(tree->root);
 }
 
-/* Helper Functions -------------------------------------------------------- */
+/* Helper Functions ------------------------------------------------------- */
 
 /**
  * Place a new node onto an existing one recursively.
@@ -70,6 +78,16 @@ static struct node *insert_subtree(struct node *node, struct node *new_node) {
     }
 
     return node;
+}
+
+/**
+ * Free subtrees before freeing the node, recursively.
+ */
+static void free_subtree(struct node *node) {
+	if (node->left != NULL) free_subtree(node->left);
+	if (node->right != NULL) free_subtree(node->right);
+
+	free(node);
 }
 
 /**

@@ -1,5 +1,6 @@
 CC = gcc
 CFLAGS = -std=c17 -Wall -Wextra -g -I.
+SANFLAGS = -fsanitize=address,undefined
 LDLIBS := -lcmocka
 
 BIN_DIR = bin
@@ -9,9 +10,12 @@ SRC_DIR = src
 TARGET = $(BIN_DIR)/treestats
 TESTS := $(patsubst test/%.c,$(BIN_DIR)/%,$(wildcard test/test_*.c))
 
-.PHONY: all clean test
+.PHONY: all clean test memtest
 
 all: $(TARGET)
+
+memtest: clean
+	$(MAKE) CFLAGS="$(CFLAGS) $(SANFLAGS)" test
 
 test: $(TESTS)
 	@for t in $(TESTS); do ./$$t || exit 1; done
@@ -30,3 +34,4 @@ $(BIN_DIR) $(OBJ_DIR):
 
 clean:
 	rm -rf $(BIN_DIR) $(OBJ_DIR)
+
