@@ -5,6 +5,8 @@
 
 #include "include/bst.h"
 
+/* "Create" Tests --------------------------------------------------------- */
+
 static void test_create_returns_empty_tree(void **state) {
     (void)state;
 
@@ -14,6 +16,8 @@ static void test_create_returns_empty_tree(void **state) {
     assert_int_equal(bst_size(tree), 0);
 }
 
+/* "Insert" Tests --------------------------------------------------------- */
+
 static void test_insert_into_null_tree_returns_error(void **state) {
     (void)state;
 
@@ -21,7 +25,6 @@ static void test_insert_into_null_tree_returns_error(void **state) {
 }
 
 static void test_insert_into_empty_tree_increases_size(void **state) {
-
     (void)state;
 
     bst_t *tree = bst_create();
@@ -35,16 +38,29 @@ static void test_insert_duplicate_keys_increases_size(void **state) {
 	(void)state;
 
 	bst_t *tree = bst_create();
+	assert_non_null(tree);
+
 	bst_insert(tree, 42);
 	bst_insert(tree, 42);
 
 	assert_int_equal(bst_size(tree), 2);
 }
 
+/* "Size" and "Height" Tests ---------------------------------------------- */
+
 static void test_size_of_null_tree_is_zero(void **state) {
     (void)state;
 
     assert_int_equal(bst_size(NULL), 0);
+}
+
+static void test_size_of_empty_tree_is_zero(void **state) {
+	(void)state;
+
+	bst_t *tree = bst_create();
+	assert_non_null(tree);
+
+	assert_int_equal(bst_size(tree), 0);
 }
 
 static void test_height_of_null_tree_is_zero(void **state) {
@@ -53,15 +69,88 @@ static void test_height_of_null_tree_is_zero(void **state) {
 	assert_int_equal(bst_height(NULL), 0);
 }
 
+static void test_height_of_empty_tree_is_zero(void **state) {
+	(void)state;
+
+	bst_t *tree = bst_create();
+
+	assert_non_null(tree);
+	assert_int_equal(bst_height(tree), 0);
+}
+
+static void test_height_of_left_skewed_tree(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    assert_non_null(tree);
+
+    bst_insert(tree, 10);
+    bst_insert(tree, 9);
+    bst_insert(tree, 8);
+    bst_insert(tree, 7);
+
+    assert_int_equal(bst_size(tree), 4);
+    assert_int_equal(bst_height(tree), 4);
+}
+
+static void test_height_of_right_skewed_tree(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    assert_non_null(tree);
+
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 3);
+    bst_insert(tree, 4);
+
+    assert_int_equal(bst_size(tree), 4);
+    assert_int_equal(bst_height(tree), 4);
+}
+
+static void test_height_of_balanced_tree(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    assert_non_null(tree);
+
+    /*
+     * Construct a balanced tree:
+     *       4
+     *     /   \
+     *    2     6
+     *   / \   / \
+     *  1   3 5   7
+     */
+    bst_insert(tree, 4);
+    bst_insert(tree, 2);
+    bst_insert(tree, 6);
+    bst_insert(tree, 1);
+    bst_insert(tree, 3);
+    bst_insert(tree, 5);
+    bst_insert(tree, 7);
+
+    assert_int_equal(bst_size(tree), 7);
+    assert_int_equal(bst_height(tree), 3);
+}
+
+/* Runner ----------------------------------------------------------------- */
+
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_create_returns_empty_tree),
         cmocka_unit_test(test_insert_into_null_tree_returns_error),
         cmocka_unit_test(test_insert_into_empty_tree_increases_size),
+        cmocka_unit_test(test_insert_duplicate_keys_increases_size),
         cmocka_unit_test(test_size_of_null_tree_is_zero),
-		cmocka_unit_test(test_height_of_null_tree_is_zero),
-		cmocka_unit_test(test_insert_duplicate_keys_increases_size),
+        cmocka_unit_test(test_size_of_empty_tree_is_zero),
+        cmocka_unit_test(test_height_of_null_tree_is_zero),
+        cmocka_unit_test(test_height_of_empty_tree_is_zero),
+        cmocka_unit_test(test_height_of_left_skewed_tree),
+        cmocka_unit_test(test_height_of_right_skewed_tree),
+        cmocka_unit_test(test_height_of_balanced_tree),
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
+
