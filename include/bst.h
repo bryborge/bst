@@ -1,6 +1,8 @@
 #ifndef BST_H
 #define BST_H
 
+#include <stddef.h>
+
 typedef struct bst bst_t;
 
 /**
@@ -44,7 +46,7 @@ size_t bst_size(const bst_t *tree);
  *
  * @param tree The tree to measure.
  *
- * @return The height fo the tree. 
+ * @return The height of the tree.
  */
 size_t bst_height(const bst_t *tree);
 
