@@ -2,13 +2,65 @@
 
 An academic exploration of the binary search tree data structure in C.
 
-## Testing
+## Overview
 
-**Requirements:**
+A binary search tree is a classic data structure comprised of nodes who's relationships to each other are determined by the following rules:
 
-- [cmocka](https://cmocka.org/) - Unit test framework for C.
+1. All nodes on the left subtree of a given root node contains values less than the root node's value.
+2. All nodes on the right subtree of a given root node contains values greater than (or equal to) the root node's value.
+
+Depending on the application, node keys may be strictly unique, but that is not always the case. For binary search trees allowing duplicate keys, duplicates fall to the right subtree of a node, as stated in rule 2 above.
+
+### Properties
+
+| Operation | Average                | Worst Case |
+|-----------|------------------------|------------|
+| Search    | $\Theta(log \space n)$ | $O(n)$     |
+| Insert    | $\Theta(log \space n)$ | $O(n)$     |
+| Delete    | $\Theta(log \space n)$ | $O(n)$     |
+
+## Getting Started
+
+These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+- A "C" Compiler, such as [Clang](https://clang.llvm.org/) or [GCC](https://gcc.gnu.org/).
+- [GNU Make](https://www.gnu.org/software/make/) - A build-automation tool used to build programs from source.
+
+### Installing
+
+For details on how the final executables are built, what "C" standard is used, etc, refer to the Makefile at the root of the project.
+
+The project can be compiled with the following GNU Make command:
+
+```sh
+make
+```
+
+Object files are compiled from source and can be found in the `obj/` directory. The final executables can be found in `bin/`.
+
+To remove all compiled assets, run:
+
+```sh
+make clean
+```
+
+## Tests
+
+### Prerequisites
+
+- [cmocka](https://cmocka.org/) - A lightweight unit test framework for C.
+
+### Running
+
+The unit test suite can be run with the following GNU Make command:
 
 ```sh
 make test
 ```
 
+## Resources
+
+-  [Wikipedia: Binary search tree](https://en.wikipedia.org/wiki/Binary_search_tree)
+-  [GeeksForGeeks: Binary search tree](https://www.geeksforgeeks.org/dsa/binary-search-tree-data-structure/)
