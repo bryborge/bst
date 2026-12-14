@@ -51,6 +51,36 @@ void bst_destroy(bst_t *tree) {
 	free(tree);
 }
 
+bool bst_contains(const bst_t *tree, int key, size_t *comparisons) {
+    size_t count = 0;
+
+    if (tree == NULL || tree->root == NULL) {
+        if (comparisons != NULL) *comparisons = 0;
+        return false;
+    }
+
+    const struct node *current = tree->root;
+    while (current->key != key) {
+        count++;
+
+        if (current->key > key) {
+            current = current->left;
+        } else {
+            current = current->right;
+        }
+
+        if (current == NULL) {
+            if (comparisons != NULL) *comparisons = count;
+            return false;
+        }
+    }
+
+    count++;
+
+    if (comparisons != NULL) *comparisons = count;
+    return true;
+}
+
 size_t bst_size(const bst_t *tree) {
     if (tree == NULL) return 0;
 

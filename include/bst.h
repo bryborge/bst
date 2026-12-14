@@ -1,6 +1,7 @@
 #ifndef BST_H
 #define BST_H
 
+#include <stdbool.h>
 #include <stddef.h>
 
 typedef struct bst bst_t;
@@ -17,7 +18,7 @@ bst_t *bst_create(void);
  * Add a new node, with the value key, to the binary search tree.
  *
  * @param tree The tree to insert into.
- * @param key The key to insert.
+ * @param key  The key to insert.
  *
  * @return 0 on success, otherwise -1.
  */
@@ -29,6 +30,19 @@ int bst_insert(bst_t *tree, int key);
  * @param tree The tree to destroy.
  */
 void bst_destroy(bst_t *tree);
+
+/**
+ * Determines whether or not the key is in the given tree, and how many node
+ * comparisons the search took, regardless if the key was found. If the tree is
+ * NULL, it returns false and records 0 comparisons.
+ *
+ * @param tree        The tree to search in.
+ * @param key         The key to search for.
+ * @param comparisons The number of nodes compared during search.
+ *
+ * @return true if the key is found, false otherwise.
+ */
+bool bst_contains(const bst_t *tree, int key, size_t *comparisons);
 
 /**
  * Counts the number of keys in a binary search tree (including duplicates). If

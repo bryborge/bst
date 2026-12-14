@@ -19,13 +19,17 @@ Depending on the application, node keys may be strictly unique, but that is not 
 | Insert    | $\Theta(log \space n)$ | $O(n)$     |
 | Delete    | $\Theta(log \space n)$ | $O(n)$     |
 
+### Use Cases
+
+Binary search trees are ideal for situations where you need to maintain a dynamic, sorted dataset while performing fast lookups, insertions, deletions, and range-queries. Hash tables offer faster exact lookups, but they do not preserve order like binary search trees do.
+
 ## Getting Started
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
 ### Prerequisites
 
-- A "C" Compiler, such as [Clang](https://clang.llvm.org/) or [GCC](https://gcc.gnu.org/).
+- A "C" Compiler, such as [GCC](https://gcc.gnu.org/).
 - [GNU Make](https://www.gnu.org/software/make/) - A build-automation tool used to build programs from source.
 
 ### Installing
@@ -40,7 +44,7 @@ make
 
 Object files are compiled from source and can be found in the `obj/` directory. The final executables can be found in `bin/`.
 
-To remove all compiled assets, run:
+To remove all compiled files, run:
 
 ```sh
 make clean

@@ -84,6 +84,82 @@ static void test_destroy_populated_tree_does_not_crash(void **state) {
     assert_true(true);
 }
 
+/* "Contains" Tests ------------------------------------------------------- */
+
+static void test_contains_returns_false_when_tree_is_null(void **state) {
+    (void)state;
+
+    assert_true(bst_contains(NULL, 3, NULL) == false);
+}
+
+static void test_contains_returns_false_when_tree_root_is_null(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+
+    assert_true(bst_contains(tree, 3, NULL) == false);
+
+    bst_destroy(tree);
+}
+
+static void test_contains_returns_false_when_key_not_found(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 4);
+
+    assert_true(bst_contains(tree, 3, NULL) == false);
+
+    bst_destroy(tree);
+}
+
+static void test_contains_returns_true_when_key_found(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 3);
+
+    assert_true(bst_contains(tree, 3, NULL) == true);
+
+    bst_destroy(tree);
+}
+
+static void test_contains_sets_comparisons_when_key_not_found(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 4);
+
+    size_t comparisons;
+    bst_contains(tree, 3, &comparisons);
+
+    assert_true(comparisons == 3);
+
+    bst_destroy(tree);
+}
+
+static void test_contains_sets_comparisons_when_key_found(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 3);
+
+    size_t comparisons;
+    bst_contains(tree, 2, &comparisons);
+
+    assert_true(comparisons == 2);
+
+    bst_destroy(tree);
+}
+
 /* "Size" and "Height" Tests ---------------------------------------------- */
 
 static void test_size_of_null_tree_is_zero(void **state) {
@@ -193,6 +269,12 @@ int main(void) {
         cmocka_unit_test(test_destroy_null_tree_does_not_crash),
         cmocka_unit_test(test_destroy_empty_tree_does_not_crash),
         cmocka_unit_test(test_destroy_populated_tree_does_not_crash),
+        cmocka_unit_test(test_contains_returns_false_when_tree_is_null),
+        cmocka_unit_test(test_contains_returns_false_when_tree_root_is_null),
+        cmocka_unit_test(test_contains_returns_false_when_key_not_found),
+        cmocka_unit_test(test_contains_returns_true_when_key_found),
+        cmocka_unit_test(test_contains_sets_comparisons_when_key_not_found),
+        cmocka_unit_test(test_contains_sets_comparisons_when_key_found),
         cmocka_unit_test(test_size_of_null_tree_is_zero),
         cmocka_unit_test(test_size_of_empty_tree_is_zero),
         cmocka_unit_test(test_height_of_null_tree_is_zero),
