@@ -65,4 +65,3 @@ size_t bst_size(const bst_t *tree);
 size_t bst_height(const bst_t *tree);
 
 #endif
-

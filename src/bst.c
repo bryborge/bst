@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "include/bst.h"
+#include "bst.h"
 
 struct node {
     int key;
@@ -140,4 +140,3 @@ static size_t subtree_height(const struct node *node) {
 
 	return 1 + (left > right ? left : right);
 }
-

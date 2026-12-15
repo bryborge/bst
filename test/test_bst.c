@@ -4,7 +4,7 @@
 #include <setjmp.h>
 #include <cmocka.h>
 
-#include "include/bst.h"
+#include "bst.h"
 
 /* "Create" Tests --------------------------------------------------------- */
 
@@ -286,4 +286,3 @@ int main(void) {
 
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
-

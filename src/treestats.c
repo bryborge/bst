@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "include/bst.h"
+#include "bst.h"
 
 int main(void) {
     bst_t *tree = bst_create();
