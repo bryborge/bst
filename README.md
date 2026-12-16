@@ -70,6 +70,14 @@ To remove all compiled files, run:
 make clean
 ```
 
+### Running
+
+The `treestats` program reads from stdin, and there are several data sets in `data/` you can use to experiment explore the binary search tree library.
+
+```sh
+./bin/treestats < data/sample.txt
+```
+
 ## Tests
 
 ### Prerequisites

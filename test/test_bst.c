@@ -53,6 +53,51 @@ static void test_insert_duplicate_keys_increases_size(void **state) {
     bst_destroy(tree);
 }
 
+/* "Remove" Tests --------------------------------------------------------- */
+
+static void test_remove_key_not_in_tree_returns_error(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 3);
+
+    assert_int_equal(bst_remove(tree, 4), -1);
+
+    bst_destroy(tree);
+}
+
+static void test_remove_key_in_tree_returns_success(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 1);
+    bst_insert(tree, 2);
+    bst_insert(tree, 3);
+
+    assert_int_equal(bst_remove(tree, 3), 0);
+
+    bst_destroy(tree);
+}
+
+static void test_remove_key_with_children_returns_success(void **state) {
+    (void)state;
+
+    bst_t *tree = bst_create();
+    bst_insert(tree, 4);
+    bst_insert(tree, 2);
+    bst_insert(tree, 6);
+    bst_insert(tree, 1);
+    bst_insert(tree, 3);
+    bst_insert(tree, 5);
+    bst_insert(tree, 7);
+
+    assert_int_equal(bst_remove(tree, 2), 0);
+
+    bst_destroy(tree);
+}
+
 /* "Destroy" Tests -------------------------------------------------------- */
 
 static void test_destroy_null_tree_does_not_crash(void **state) {
@@ -266,6 +311,9 @@ int main(void) {
         cmocka_unit_test(test_insert_into_null_tree_returns_error),
         cmocka_unit_test(test_insert_into_empty_tree_increases_size),
         cmocka_unit_test(test_insert_duplicate_keys_increases_size),
+        cmocka_unit_test(test_remove_key_not_in_tree_returns_error),
+        cmocka_unit_test(test_remove_key_in_tree_returns_success),
+        cmocka_unit_test(test_remove_key_with_children_returns_success),
         cmocka_unit_test(test_destroy_null_tree_does_not_crash),
         cmocka_unit_test(test_destroy_empty_tree_does_not_crash),
         cmocka_unit_test(test_destroy_populated_tree_does_not_crash),

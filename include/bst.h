@@ -25,6 +25,19 @@ bst_t *bst_create(void);
 int bst_insert(bst_t *tree, int key);
 
 /**
+ * Remove the first node found with the given key. If the node is a leaf (no
+ * children), the node gets removed and nothing takes its place. If the node
+ * has children, the appropriate child gets linked to the target's parent node
+ * before the target node is removed.
+ *
+ * @param tree The tree to remove from.
+ * @param key  The key to remove.
+ *
+ * @return 0 on success, otherwise -1.
+ */
+int bst_remove(bst_t *tree, int key);
+
+/**
  * Destroy a binary search tree. If the tree is NULL, nothing happens.
  *
  * @param tree The tree to destroy.

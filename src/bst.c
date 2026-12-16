@@ -14,6 +14,7 @@ struct bst {
 /* Helper Prototypes ------------------------------------------------------ */
 
 static struct node *insert_subtree(struct node *node, struct node *new_node);
+static void *remove_subtree(struct node *node, int key);
 static void free_subtree(struct node *node);
 static size_t subtree_size(const struct node *node);
 static size_t subtree_height(const struct node *node);
@@ -40,6 +41,13 @@ int bst_insert(bst_t *tree, int key) {
     new_node->right = NULL;
 
     tree->root = insert_subtree(tree->root, new_node);
+
+    return 0;
+}
+
+int bst_remove(bst_t *tree, int key) {
+    if (!bst_contains(tree, key, NULL)) return -1;
+    tree->root = remove_subtree(tree->root, key);
 
     return 0;
 }
@@ -96,7 +104,7 @@ size_t bst_height(const bst_t *tree) {
 /* Helper Functions ------------------------------------------------------- */
 
 /**
- * Place a new node onto an existing one recursively.
+ * Place a new node onto an existing one, recursively.
  */
 static struct node *insert_subtree(struct node *node, struct node *new_node) {
     if (node == NULL) return new_node;
@@ -121,7 +129,40 @@ static void free_subtree(struct node *node) {
 }
 
 /**
- * Count the number of nodes in a subtree recursively.
+ * Remove the first node containing the given key and returns the subtree's
+ * new root. The key must exist in the subtree.
+ */
+static void *remove_subtree(struct node *node, int key) {
+    if (key < node->key) {
+        node->left = remove_subtree(node->left, key);
+        return node;
+    }
+
+    if (key > node->key) {
+        node->right = remove_subtree(node->right, key);
+        return node;
+    }
+
+    /* target node has 2 children. */
+    if (node->left != NULL && node->right != NULL) {
+        struct node *min = node->right;
+        while (min->left != NULL) min = min->left;
+
+        node->key = min->key;
+        node->right = remove_subtree(node->right, node->key);
+
+        return node;
+    }
+
+    /* target node has 0 or 1 child. */
+    struct node *child = (node->left != NULL) ? node->left : node->right;
+    free(node);
+
+    return child;
+}
+
+/**
+ * Count the number of nodes in a subtree, recursively.
  */
 static size_t subtree_size(const struct node *node) {
     if (node == NULL) return 0;
@@ -130,7 +171,7 @@ static size_t subtree_size(const struct node *node) {
 }
 
 /**
- * Measure the height of the subtree recursively.
+ * Measure the height of the subtree, recursively.
  */
 static size_t subtree_height(const struct node *node) {
 	if (node == NULL) return 0;
